@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: sabarimala-availability-monitor
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 4 --timeout 60
+    envVars:
+      - key: CHECK_INTERVAL_SECONDS
+        value: "300"
+      - key: PORT
+        value: "8080"
